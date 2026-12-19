@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CulinaPath — Eksplorasi Karir SMK Kuliner</title>
+
+    <!-- Google Fonts: Fraunces (Editorial Display), Plus Jakarta Sans & Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- SheetJS untuk Ekspor Data ke File Excel (.xlsx) -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <!-- Tailwind CSS CDN & Konfigurasi Palet Terracotta & Beige -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Fraunces', 'serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        beige: {
+                            50: '#F6F1E9',
+                            100: '#EDE4D7',
+                            200: '#DFD2C0',
+                            300: '#C8B69E',
+                        },
+                        terracotta: {
+                            50: '#FDF4F0',
+                            100: '#F9E3DA',
+                            200: '#F2C3B0',
+                            400: '#DE6E4B',
+                            500: '#C85232',
+                            600: '#A63E22',
+                            700: '#802D17',
+                        },
+                        espresso: {
+                            800: '#33261F',
+                            900: '#1D1511',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS Experimental Editorial-Culinary -->
+    <style>
+        body {
+            background-color: #F6F1E9;
+            color: #1D1511;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Tekstur Kertas & Butiran Halus */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Kartu Editorial Tactile dengan Hard Offset Shadow */
+        .editorial-card {
+            background: #FAF7F2;
+            border: 1.5px solid #1D1511;
+            box-shadow: 5px 5px 0px #1D1511;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+        }
+
+        .editorial-card-interactive:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px #C85232;
+            border-color: #1D1511;
+            background-color: #FDF4F0;
+        }
+
+        .editorial-card-interactive:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #1D1511;
+        }
+
+        /* Tombol Tactile Neo-Editorial */
+        .btn-tactile {
+            border: 1.5px solid #1D1511;
+            box-shadow: 4px 4px 0px #1D1511;
+            transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-tactile:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #1D1511;
+        }
+
+        .btn-tactile:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #1D1511;
+        }
+
+        /* Garis Putus-Putus Resep / Tiket Dapur */
+        .kitchen-divider {
+            border-bottom: 1.5px dashed #C8B69E;
+        }
+
+        /* Marquee Berjalan untuk Nuansa Ekspresif */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 24s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Animasi Transisi Halaman */
+        .view-section {
+            animation: editorialReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes editorialReveal {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F6F1E9;
+            border-left: 1px solid #DFD2C0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1D1511;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C85232;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-terracotta-500 selection:text-white">
+
+    <!-- Notifikasi Toast / Message Box -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2.5 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- Header Editorial Arsitektural -->
+    <header class="sticky top-0 z-40 bg-beige-50/95 backdrop-blur-sm border-b-2 border-espresso-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo Brand dengan Nomor Edisi -->
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="App.navigate('beranda')">
+                <div class="w-9 h-9 bg-terracotta-500 border-2 border-espresso-900 flex items-center justify-center shadow-[2px_2px_0px_#1D1511] group-hover:rotate-6 transition-transform">
+                    <span class="font-serif font-black text-white text-lg leading-none">C</span>
+                </div>
+                <div>
+                    <h1 class="font-serif font-black text-xl tracking-tight text-espresso-900 leading-none">
+                        Culina<span class="italic text-terracotta-500 font-normal">Path.</span>
+                    </h1>
+                    <span class="font-mono text-[9px] uppercase tracking-widest text-espresso-800/70 block mt-0.5">VOL. 01 // SMK KULINER</span>
+                </div>
+            </div>
+
+            <!-- Navigasi Desktop Bernomor Indeks -->
+            <nav class="hidden md:flex items-center gap-1" id="desktop-nav">
+                <button data-target="beranda" onclick="App.navigate('beranda')" class="nav-btn px-3 py-1.5 text-xs font-mono transition-all">01. BERANDA</button>
+                <button data-target="profil" onclick="App.navigate('profil')" class="nav-btn px-3 py-1.5 text-xs font-mono transition-all">02. PROFIL</button>
+                <button data-target="tes" onclick="App.navigate('tes')" class="nav-btn px-3 py-1.5 text-xs font-mono transition-all">03. TES</button>
+                <button data-target="movie" onclick="App.navigate('movie')" class="nav-btn px-3 py-1.5 text-xs font-mono transition-all">04. MOVIE</button>
+                <button data-target="referensi" onclick="App.navigate('referensi')" class="nav-btn px-3 py-1.5 text-xs font-mono transition-all">05. REFERENSI</button>
+                <button data-target="kontak" onclick="App.navigate('kontak')" class="nav-btn px-3 py-1.5 text-xs font-mono transition-all">06. KONTAK</button>
+                <button data-target="admin" onclick="App.navigate('admin')" class="nav-btn px-3 py-1.5 text-xs font-mono transition-all">07. ADMIN</button>
+            </nav>
+
+            <!-- Indikator Status Hybrid bergaya Stamp/Tiket -->
+            <button onclick="SyncManager.triggerManualSync()" title="Status Koneksi & Sinkronisasi" id="sync-status-badge" class="px-3 py-1 border-2 border-espresso-900 font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shadow-[2px_2px_0px_#1D1511]">
+                <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                <span id="status-text">ONLINE</span>
+                <span id="pending-badge" class="hidden bg-terracotta-500 text-white text-[10px] px-1.5 font-mono">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main id="app-content" class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 pb-28 md:pb-16 flex flex-col justify-center">
+        <!-- View akan dirender di sini secara dinamis -->
+    </main>
+
+    <!-- Navigasi Bawah Mobile -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-beige-50 border-t-2 border-espresso-900 px-1 py-1.5">
+        <div class="grid grid-cols-7 gap-0.5 text-center" id="mobile-nav">
+            <button data-target="beranda" onclick="App.navigate('beranda')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 text-[9px] font-mono transition-all">
+                <span class="text-[8px] opacity-60">01</span>
+                <span class="font-bold">HOME</span>
+            </button>
+            <button data-target="profil" onclick="App.navigate('profil')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 text-[9px] font-mono transition-all">
+                <span class="text-[8px] opacity-60">02</span>
+                <span class="font-bold">PROFIL</span>
+            </button>
+            <button data-target="tes" onclick="App.navigate('tes')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 text-[9px] font-mono transition-all">
+                <span class="text-[8px] opacity-60">03</span>
+                <span class="font-bold">TES</span>
+            </button>
+            <button data-target="movie" onclick="App.navigate('movie')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 text-[9px] font-mono transition-all">
+                <span class="text-[8px] opacity-60">04</span>
+                <span class="font-bold">MOVIE</span>
+            </button>
+            <button data-target="referensi" onclick="App.navigate('referensi')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 text-[9px] font-mono transition-all">
+                <span class="text-[8px] opacity-60">05</span>
+                <span class="font-bold">REF</span>
+            </button>
+            <button data-target="kontak" onclick="App.navigate('kontak')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 text-[9px] font-mono transition-all">
+                <span class="text-[8px] opacity-60">06</span>
+                <span class="font-bold">KONTAK</span>
+            </button>
+            <button data-target="admin" onclick="App.navigate('admin')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 text-[9px] font-mono transition-all">
+                <span class="text-[8px] opacity-60">07</span>
+                <span class="font-bold">ADMIN</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Footer Editorial -->
+    <footer class="hidden md:block py-4 px-6 border-t-2 border-espresso-900 bg-beige-100">
+        <div class="max-w-6xl mx-auto flex items-center justify-between font-mono text-[11px] text-espresso-800">
+            <span>CULINAPATH // EKSPLORASI VOKASIONAL SMK KULINER (16–17 THN)</span>
+            <span>KERANGKA TEORI: DONALD E. SUPER (SELF-CONCEPT & EXPLORATION)</span>
+        </div>
+    </footer>
+
+    <!-- Logika Aplikasi Modular (100% Client-Side) -->
+    <script>
+        /**
+         * 1. MODUL PENYIMPANAN & SINKRONISASI HYBRID (Offline-First + Auto-Sync Google Sheets)
+         */
+        const SyncManager = {
+            SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxUUlYqx99F9YiAlgSiLCYePvss41_njKzJXayLgO2sQjgdyUnhJZWM8CQ01NkB8wsn/exec',
+            STORAGE_KEY_RESULTS: 'culinapath_quiz_results_v1',
+            STORAGE_KEY_QUEUE: 'culinapath_sync_queue_v1',
+            STORAGE_KEY_PROFILE: 'culinapath_student_profile_v1',
+
+            init() {
+                window.addEventListener('online', () => this.handleNetworkChange(true));
+                window.addEventListener('offline', () => this.handleNetworkChange(false));
+                this.updateStatusUI();
+
+                if (navigator.onLine) {
+                    this.processQueue();
+                }
+            },
+
+            handleNetworkChange(isOnline) {
+                this.updateStatusUI();
+                if (isOnline) {
+                    UI.showToast('Koneksi pulih! Mengunggah data tertunda ke Google Sheet...', 'success');
+                    this.processQueue();
+                } else {
+                    UI.showToast('Mode Offline aktif. Semua jawaban disimpan lokal.', 'warning');
+                }
+            },
+
+            updateStatusUI() {
+                const isOnline = navigator.onLine;
+                const badge = document.getElementById('sync-status-badge');
+                const dot = document.getElementById('status-dot');
+                const text = document.getElementById('status-text');
+                const pendingBadge = document.getElementById('pending-badge');
+                const queue = this.getQueue();
+
+                if (isOnline) {
+                    badge.className = 'px-3 py-1 border-2 border-espresso-900 bg-beige-100 text-espresso-900 font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shadow-[2px_2px_0px_#1D1511]';
+                    dot.className = 'w-2 h-2 rounded-full bg-emerald-600';
+                    text.textContent = 'ONLINE';
+                } else {
+                    badge.className = 'px-3 py-1 border-2 border-espresso-900 bg-terracotta-500 text-white font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shadow-[2px_2px_0px_#1D1511]';
+                    dot.className = 'w-2 h-2 rounded-full bg-beige-50 animate-pulse';
+                    text.textContent = 'OFFLINE';
+                }
+
+                if (queue.length > 0) {
+                    pendingBadge.textContent = `${queue.length}`;
+                    pendingBadge.classList.remove('hidden');
+                } else {
+                    pendingBadge.classList.add('hidden');
+                }
+            },
+
+            async sendToGoogleSheet(payloadData) {
+                const response = await fetch(this.SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify({
+                        action: 'create',
+                        data: payloadData
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP Error: ${response.status}`);
+                }
+
+                const resJson = await response.json();
+                if (resJson.status !== 'success') {
+                    throw new Error(resJson.message || 'Gagal menyimpan ke Sheet1');
+                }
+                return resJson;
+            },
+
+            async saveQuizResult(resultObj) {
+                try {
+                    const history = this.getHistory();
+                    history.unshift(resultObj);
+                    localStorage.setItem(this.STORAGE_KEY_RESULTS, JSON.stringify(history));
+
+                    if (navigator.onLine) {
+                        UI.showToast('Menyimpan hasil tes ke Google Sheet...', 'info');
+                        try {
+                            const onlinePayload = {
+                                ...resultObj.sheetPayload,
+                                Status_Sinkronisasi: 'Direct Online'
+                            };
+                            await this.sendToGoogleSheet(onlinePayload);
+
+                            const updatedHistory = this.getHistory().map(item =>
+                                item.id === resultObj.id
+                                    ? { ...item, synced: true, syncedAt: new Date().toLocaleTimeString('id-ID') }
+                                    : item
+                            );
+                            localStorage.setItem(this.STORAGE_KEY_RESULTS, JSON.stringify(updatedHistory));
+                            this.updateStatusUI();
+                            UI.showToast('Hasil tes berhasil tersimpan di Google Sheet!', 'success');
+
+                            if (App.quizState.lastResult && App.quizState.lastResult.id === resultObj.id) {
+                                App.quizState.lastResult.synced = true;
+                                if (App.currentView === 'tes') App.renderView('tes');
+                            }
+                        } catch (err) {
+                            console.warn('Kirim langsung gagal, dialihkan ke antrean offline:', err);
+                            this.enqueueResult(resultObj);
+                            UI.showToast('Koneksi ke Sheet terganggu. Data disimpan di antrean lokal.', 'warning');
+                        }
+                    } else {
+                        this.enqueueResult(resultObj);
+                        UI.showToast('Tersimpan lokal (Offline). Akan diunggah otomatis saat online.', 'info');
+                    }
+                } catch (e) {
+                    console.error('Gagal menyimpan ke localStorage:', e);
+                    UI.showToast('Terjadi kesalahan penyimpanan lokal.', 'error');
+                }
+            },
+
+            enqueueResult(resultObj) {
+                const queue = this.getQueue();
+                if (!queue.some(q => q.id === resultObj.id)) {
+                    queue.push(resultObj);
+                    localStorage.setItem(this.STORAGE_KEY_QUEUE, JSON.stringify(queue));
+                }
+                this.updateStatusUI();
+            },
+
+            async processQueue() {
+                const queue = this.getQueue();
+                if (queue.length === 0 || !navigator.onLine) return;
+
+                try {
+                    const batchPayloads = queue.map(item => ({
+                        ...item.sheetPayload,
+                        Status_Sinkronisasi: 'Synced from Offline'
+                    }));
+
+                    await this.sendToGoogleSheet(batchPayloads);
+
+                    const history = this.getHistory();
+                    const syncedIds = queue.map(item => item.id);
+                    const updatedHistory = history.map(item =>
+                        syncedIds.includes(item.id)
+                            ? { ...item, synced: true, syncedAt: new Date().toLocaleTimeString('id-ID') }
+                            : item
+                    );
+
+                    localStorage.setItem(this.STORAGE_KEY_RESULTS, JSON.stringify(updatedHistory));
+                    localStorage.setItem(this.STORAGE_KEY_QUEUE, JSON.stringify([]));
+
+                    if (App.quizState.lastResult && syncedIds.includes(App.quizState.lastResult.id)) {
+                        App.quizState.lastResult.synced = true;
+                    }
+
+                    this.updateStatusUI();
+                    UI.showToast(`${queue.length} data hasil tes berhasil diunggah ke Google Sheet!`, 'success');
+
+                    if (App.currentView === 'tes' || App.currentView === 'profil') {
+                        App.renderView(App.currentView);
+                    }
+                } catch (err) {
+                    console.error('Sync gagal:', err);
+                }
+            },
+
+            triggerManualSync() {
+                if (!navigator.onLine) {
+                    UI.showToast('Sedang Offline. Hubungkan internet untuk menyinkronkan.', 'warning');
+                    return;
+                }
+                const queue = this.getQueue();
+                if (queue.length === 0) {
+                    UI.showToast('Semua data sudah tersinkronisasi dengan Google Sheet.', 'success');
+                } else {
+                    UI.showToast('Mengunggah data tertunda ke Google Sheet...', 'info');
+                    this.processQueue();
+                }
+            },
+
+            getHistory() {
+                try {
+                    return JSON.parse(localStorage.getItem(this.STORAGE_KEY_RESULTS)) || [];
+                } catch {
+                    return [];
+                }
+            },
+
+            getQueue() {
+                try {
+                    return JSON.parse(localStorage.getItem(this.STORAGE_KEY_QUEUE)) || [];
+                } catch {
+                    return [];
+                }
+            },
+
+            getProfile() {
+                try {
+                    return JSON.parse(localStorage.getItem(this.STORAGE_KEY_PROFILE)) || {
+                        nama: '',
+                        usia: '16 Tahun',
+                        kelas: '',
+                        sekolah: '',
+                        minatUtama: 'Culinary Arts & Hot Kitchen'
+                    };
+                } catch {
+                    return {
+                        nama: '',
+                        usia: '16 Tahun',
+                        kelas: '',
+                        sekolah: '',
+                        minatUtama: 'Culinary Arts & Hot Kitchen'
+                    };
+                }
+            },
+
+            saveProfile(profileData, silent = false) {
+                localStorage.setItem(this.STORAGE_KEY_PROFILE, JSON.stringify(profileData));
+                if (!silent) {
+                    UI.showToast('Identitas siswa tersimpan!', 'success');
+                }
+            }
+        };
+
+        /**
+         * 2. DATA INSTRUMEN TES KARIR DONALD E. SUPER (SMK Kuliner Usia 16-17)
+         */
+        const QuizData = {
+            questions: [
+                {
+                    id: 1,
+                    subStage: 'Kristalisasi',
+                    dimension: "01 // CRYSTALLIZING SELF-CONCEPT",
+                    text: "Saat praktik di dapur sekolah dengan tenggat waktu ketat, peran apa yang paling membuatmu merasa percaya diri?",
+                    options: [
+                        { text: "Mengolah hidangan utama di hot kitchen dengan ritme cepat dan presisi rasa.", score: 4, track: "Culinary Arts & Hot Kitchen" },
+                        { text: "Menimbang takaran akurat dan menghias pastry/dessert dengan detail estetis.", score: 4, track: "Pastry & Bakery Artisan" },
+                        { text: "Mengatur alur meja, penyajian tamu, dan memastikan pelayanan berjalan ramah.", score: 3, track: "F&B Management & Hospitality" },
+                        { text: "Menghitung HPP bahan baku dan merancang konsep kemasan jualan.", score: 3, track: "Culinary Entrepreneurship" }
+                    ]
+                },
+                {
+                    id: 2,
+                    subStage: 'Kristalisasi',
+                    dimension: "02 // VOCATIONAL EXPLORATION",
+                    text: "Di usia 16–17 tahun menjelang Praktik Kerja Lapangan (PKL), langkah eksplorasi apa yang sudah kamu lakukan?",
+                    options: [
+                        { text: "Riset mendalam standar dapur hotel bintang 4–5 dan menyiapkan portofolio masakan.", score: 4, track: "Culinary Arts & Hot Kitchen" },
+                        { text: "Mencoba uji coba resep kue rumahan dan mengunggah hasilnya ke media sosial.", score: 4, track: "Culinary Entrepreneurship" },
+                        { text: "Berdiskusi dengan guru produktif dan alumni tentang budaya kerja di industri F&B.", score: 3, track: "F&B Management & Hospitality" },
+                        { text: "Masih mengikuti alur pelajaran sekolah tanpa rencana spesialisasi khusus.", score: 1, track: "Eksplorasi Dasar" }
+                    ]
+                },
+                {
+                    id: 3,
+                    subStage: 'Spesifikasi',
+                    dimension: "03 // SPECIFYING PREFERENCE",
+                    text: "Jika mendapat modal awal untuk proyek akhir SMK, konsep kuliner apa yang paling ingin kamu wujudkan?",
+                    options: [
+                        { text: "Artisan sourdough bakery & patisserie modern dengan teknik fermentasi.", score: 4, track: "Pastry & Bakery Artisan" },
+                        { text: "Modern Indonesian bistro yang mengangkat rempah lokal ke teknik fine dining.", score: 4, track: "Culinary Arts & Hot Kitchen" },
+                        { text: "Brand cloud-kitchen kekinian dengan sistem pemasaran digital terukur.", score: 4, track: "Culinary Entrepreneurship" },
+                        { text: "Kafe specialty beverage & layanan hospitality yang berfokus pada pengalaman pelanggan.", score: 3, track: "F&B Management & Hospitality" }
+                    ]
+                },
+                {
+                    id: 4,
+                    subStage: 'Spesifikasi',
+                    dimension: "04 // CAREER MATURITY & RESILIENCE",
+                    text: "Ketika hasil masakan atau produk baking-mu dikritik keras oleh chef instruktur, bagaimana responmu?",
+                    options: [
+                        { text: "Mencatat koreksi suhu, tekstur, dan teknik lalu mengulanginya hingga sesuai standar.", score: 4, track: "Culinary Arts & Hot Kitchen" },
+                        { text: "Menganalisis formula resep untuk menemukan rasio bahan yang lebih stabil.", score: 4, track: "Pastry & Bakery Artisan" },
+                        { text: "Menjadikannya bahan evaluasi kepuasan pelanggan untuk perbaikan layanan berikutnya.", score: 3, track: "F&B Management & Hospitality" },
+                        { text: "Merasa kurang percaya diri dan ragu apakah cocok bekerja di industri dapur.", score: 1, track: "Eksplorasi Dasar" }
+                    ]
+                },
+                {
+                    id: 5,
+                    subStage: 'Implementasi',
+                    dimension: "05 // IMPLEMENTING GOAL (LULUS SMK)",
+                    text: "Gambaran langkah paling realistis setelah kamu lulus dari SMK Jurusan Kuliner adalah...",
+                    options: [
+                        { text: "Meniti karir mulai dari Commis Chef di hotel/restoran profesional sambil sertifikasi BNSP.", score: 4, track: "Culinary Arts & Hot Kitchen" },
+                        { text: "Bekerja di boutique bakery/pastry shop sambil memperdalam teknik dekorasi.", score: 4, track: "Pastry & Bakery Artisan" },
+                        { text: "Merintis usaha kuliner mandiri berbekal kemampuan produksi dan manajemen modal.", score: 4, track: "Culinary Entrepreneurship" },
+                        { text: "Melanjutkan studi vokasi D3/D4 Perhotelan & Manajemen Tata Boga.", score: 3, track: "F&B Management & Hospitality" }
+                    ]
+                }
+            ],
+
+            getStageInterpretation(totalScore) {
+                if (totalScore >= 17) {
+                    return {
+                        stage: "SPECIFYING -> IMPLEMENTING",
+                        dominantLabel: "Implementasi",
+                        badgeColor: "bg-emerald-200 text-espresso-900",
+                        summary: "Konsep diri vokasionalmu sudah sangat matang untuk usia 16–17 tahun. Kamu mampu menghubungkan minat pribadi dengan tuntutan nyata industri kuliner.",
+                        recommendation: "Fokuskan masa PKL pada divisi spesialisasi pilihanmu, susun portofolio foto hidangan, dan ambil sertifikasi kompetensi BNSP."
+                    };
+                } else if (totalScore >= 12) {
+                    return {
+                        stage: "CRYSTALLIZING (ACTIVE)",
+                        dominantLabel: "Spesifikasi",
+                        badgeColor: "bg-terracotta-200 text-espresso-900",
+                        summary: "Kamu berada pada fase pengkristalan ide karir yang sehat. Kamu sudah mengenali kecenderungan minatmu, namun masih perlu mengujinya lewat pengalaman lapangan.",
+                        recommendation: "Ikuti lomba kompetensi siswa (LKS), magang singkat, atau proyek pop-up kitchen untuk memantapkan pilihan divisi."
+                    };
+                } else {
+                    return {
+                        stage: "EARLY EXPLORATION",
+                        dominantLabel: "Kristalisasi",
+                        badgeColor: "bg-beige-200 text-espresso-900",
+                        summary: "Menurut Donald E. Super, tahap eksplorasi awal adalah waktu yang wajar untuk mencoba berbagai peran di dapur sebelum mengunci satu pilihan karir.",
+                        recommendation: "Eksplorasi seluruh stasiun dapur saat praktik (hot kitchen, cold kitchen, pastry, dan service) lalu catat aktivitas mana yang paling kamu nikmati."
+                    };
+                }
+            }
+        };
+
+        /**
+         * 3. UTILITAS ANTARMUKA (Notifikasi Toast Non-Blocking)
+         */
+        const UI = {
+            showToast(message, type = 'info') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+
+                const typeStyles = {
+                    success: 'bg-beige-50 border-espresso-900 text-espresso-900',
+                    warning: 'bg-terracotta-500 border-espresso-900 text-white',
+                    info: 'bg-beige-100 border-espresso-900 text-espresso-900',
+                    error: 'bg-espresso-900 border-terracotta-500 text-white'
+                };
+
+                toast.className = `pointer-events-auto p-3.5 border-2 shadow-[4px_4px_0px_#1D1511] flex items-center gap-3 text-xs font-mono transition-all duration-300 transform translate-x-0 ${typeStyles[type] || typeStyles.info}`;
+                toast.innerHTML = `<span class="font-bold">[!]</span><span class="font-medium leading-snug">${message}</span>`;
+
+                container.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(16px)';
+                    setTimeout(() => toast.remove(), 300);
+                }, 3500);
+            }
+        };
+
+        /**
+         * 4. PENGONTROL APLIKASI & ROUTING VIEW
+         */
+        const App = {
+            currentView: 'beranda',
+            quizState: {
+                step: 0, // 0 = form identitas, 1..5 = soal, 99 = tiket hasil
+                answers: [],
+                lastResult: null
+            },
+
+            init() {
+                SyncManager.init();
+                this.navigate('beranda');
+            },
+
+            navigate(viewName) {
+                this.currentView = viewName;
+                this.updateActiveNav(viewName);
+                this.renderView(viewName);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            },
+
+            updateActiveNav(viewName) {
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    if (btn.dataset.target === viewName) {
+                        btn.className = 'nav-btn px-3 py-1.5 text-xs font-mono font-bold bg-terracotta-500 text-white border-2 border-espresso-900 shadow-[2px_2px_0px_#1D1511] transition-all';
+                    } else {
+                        btn.className = 'nav-btn px-3 py-1.5 text-xs font-mono text-espresso-800 hover:bg-beige-100 border-2 border-transparent transition-all';
+                    }
+                });
+
+                document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+                    if (btn.dataset.target === viewName) {
+                        btn.className = 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 text-[10px] font-mono bg-terracotta-500 text-white border border-espresso-900 transition-all';
+                    } else {
+                        btn.className = 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 text-[10px] font-mono text-espresso-800 transition-all';
+                    }
+                });
+            },
+
+            renderView(viewName) {
+                const container = document.getElementById('app-content');
+                if (!container) return;
+
+                switch (viewName) {
+                    case 'beranda':
+                        container.innerHTML = Views.beranda();
+                        break;
+                    case 'profil':
+                        container.innerHTML = Views.profil();
+                        break;
+                    case 'tes':
+                        container.innerHTML = Views.tes();
+                        break;
+                    case 'movie':
+                        container.innerHTML = Views.movie();
+                        break;
+                    case 'referensi':
+                        container.innerHTML = Views.referensi();
+                        break;
+                    case 'kontak':
+                        container.innerHTML = Views.kontak();
+                        break;
+                    case 'admin':
+                        container.innerHTML = Views.admin();
+                        if (AdminManager.isAuthenticated && !AdminManager.hasLoadedOnce) {
+                            AdminManager.loadData();
+                        }
+                        break;
+                    default:
+                        container.innerHTML = Views.beranda();
+                }
+            },
+
+            startQuizWithIdentity(event) {
+                event.preventDefault();
+                const form = event.target;
+                const profileData = {
+                    nama: form.nama.value.trim(),
+                    usia: form.usia.value,
+                    kelas: form.kelas.value.trim(),
+                    sekolah: form.sekolah.value.trim(),
+                    minatUtama: form.minatUtama.value
+                };
+
+                if (!profileData.nama || !profileData.kelas || !profileData.sekolah) {
+                    UI.showToast('Harap lengkapi identitas siswa sebelum memulai tes.', 'warning');
+                    return;
+                }
+
+                SyncManager.saveProfile(profileData, true);
+                this.quizState.step = 1;
+                this.quizState.answers = [];
+                this.renderView('tes');
+            },
+
+            selectAnswer(optionIndex) {
+                const currentQ = QuizData.questions[this.quizState.step - 1];
+                const chosen = currentQ.options[optionIndex];
+
+                this.quizState.answers.push({
+                    questionId: currentQ.id,
+                    subStage: currentQ.subStage,
+                    optionLetter: String.fromCharCode(65 + optionIndex),
+                    score: chosen.score,
+                    track: chosen.track
+                });
+
+                if (this.quizState.step < QuizData.questions.length) {
+                    this.quizState.step += 1;
+                    this.renderView('tes');
+                } else {
+                    this.finishQuiz();
+                }
+            },
+
+            finishQuiz() {
+                const totalScore = this.quizState.answers.reduce((acc, item) => acc + item.score, 0);
+                const maxScore = QuizData.questions.length * 4;
+                const percentage = Math.round((totalScore / maxScore) * 100);
+                const profile = SyncManager.getProfile();
+
+                // Hitung skor per dimensi Donald E. Super (Kolom H, I, J)
+                const skorKristalisasi = this.quizState.answers
+                    .filter(a => a.subStage === 'Kristalisasi')
+                    .reduce((sum, a) => sum + a.score, 0);
+                const skorSpesifikasi = this.quizState.answers
+                    .filter(a => a.subStage === 'Spesifikasi')
+                    .reduce((sum, a) => sum + a.score, 0);
+                const skorImplementasi = this.quizState.answers
+                    .filter(a => a.subStage === 'Implementasi')
+                    .reduce((sum, a) => sum + a.score, 0);
+
+                const trackCounts = {};
+                this.quizState.answers.forEach(ans => {
+                    trackCounts[ans.track] = (trackCounts[ans.track] || 0) + 1;
+                });
+                const dominantTrack = Object.keys(trackCounts).reduce((a, b) => trackCounts[a] > trackCounts[b] ? a : b);
+                const interpretation = QuizData.getStageInterpretation(totalScore);
+
+                const now = new Date();
+                const pad = n => String(n).padStart(2, '0');
+                const ticketId = `CP-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${Math.floor(100 + Math.random() * 900)}`;
+                const waktuSubmit = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+                const detailJawaban = this.quizState.answers
+                    .map(a => `Q${a.questionId}:${a.score}(${a.optionLetter})`)
+                    .join(', ');
+
+                // Payload lengkap sesuai urutan Kolom A - O pada Google Sheet (Sheet1)
+                const sheetPayload = {
+                    ID_Tiket: ticketId,
+                    Waktu_Submit: waktuSubmit,
+                    Nama_Lengkap: profile.nama || 'Siswa SMK',
+                    Usia: parseInt(profile.usia, 10) || profile.usia || '',
+                    Kelas: profile.kelas || '-',
+                    Asal_SMK: profile.sekolah || '-',
+                    Minat_Divisi: profile.minatUtama || '-',
+                    Skor_Kristalisasi: skorKristalisasi,
+                    Skor_Spesifikasi: skorSpesifikasi,
+                    Skor_Implementasi: skorImplementasi,
+                    Skor_Total: totalScore,
+                    Tahap_Dominan: interpretation.dominantLabel,
+                    Rekomendasi_Peran: dominantTrack,
+                    Detail_Jawaban: detailJawaban,
+                    Status_Sinkronisasi: navigator.onLine ? 'Direct Online' : 'Synced from Offline'
+                };
+
+                const resultRecord = {
+                    id: ticketId,
+                    studentName: profile.nama || 'Siswa SMK',
+                    studentClass: profile.kelas || '-',
+                    date: now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                    totalScore,
+                    maxScore,
+                    percentage,
+                    dominantTrack,
+                    stageTitle: interpretation.stage,
+                    synced: false,
+                    sheetPayload
+                };
+
+                this.quizState.lastResult = resultRecord;
+                this.quizState.step = 99;
+                this.renderView('tes');
+
+                SyncManager.saveQuizResult(resultRecord);
+            },
+
+            submitDummyContact(event) {
+                event.preventDefault();
+                event.target.reset();
+                UI.showToast('Pesan terkirim ke tim konselor karir SMK Kuliner!', 'success');
+            }
+        };
+
+        /**
+         * 4B. MODUL ADMIN DASHBOARD (Auth, Visualisasi, CRUD, Deteksi Duplikat, Export XLSX, Ganti Password)
+         */
+        const AdminManager = {
+            STORAGE_KEY_PW: 'culinapath_admin_password_v1',
+            DEFAULT_PW: 'admin123',
+            isAuthenticated: false,
+            hasLoadedOnce: false,
+            isLoading: false,
+            dataSource: 'local', // 'sheet' | 'local'
+            records: [],
+            searchQuery: '',
+            filterStage: 'ALL',
+            onlyDuplicates: false,
+            activeModal: null, // null | 'form' | 'password' | 'delete'
+            editingTicketId: null,
+            deletingTicketId: null,
+
+            getPassword() {
+                return localStorage.getItem(this.STORAGE_KEY_PW) || this.DEFAULT_PW;
+            },
+
+            login(event) {
+                event.preventDefault();
+                const inputPw = event.target.password.value;
+                if (inputPw === this.getPassword()) {
+                    this.isAuthenticated = true;
+                    UI.showToast('Login Admin berhasil!', 'success');
+                    this.loadData();
+                } else {
+                    UI.showToast('Password salah. Silakan coba lagi.', 'error');
+                }
+            },
+
+            logout() {
+                this.isAuthenticated = false;
+                this.activeModal = null;
+                this.editingTicketId = null;
+                this.deletingTicketId = null;
+                UI.showToast('Keluar dari panel Admin.', 'info');
+                App.renderView('admin');
+            },
+
+            changePassword(event) {
+                event.preventDefault();
+                const form = event.target;
+                const oldPw = form.oldPassword.value;
+                const newPw = form.newPassword.value.trim();
+                const confirmPw = form.confirmPassword.value.trim();
+
+                if (oldPw !== this.getPassword()) {
+                    UI.showToast('Password lama tidak sesuai.', 'error');
+                    return;
+                }
+                if (newPw.length < 4) {
+                    UI.showToast('Password baru minimal 4 karakter.', 'warning');
+                    return;
+                }
+                if (newPw !== confirmPw) {
+                    UI.showToast('Konfirmasi password baru tidak cocok.', 'warning');
+                    return;
+                }
+
+                localStorage.setItem(this.STORAGE_KEY_PW, newPw);
+                this.activeModal = null;
+                UI.showToast('Password Admin berhasil diperbarui!', 'success');
+                App.renderView('admin');
+            },
+
+            normalizeRecord(r) {
+                return {
+                    ID_Tiket: String(r.ID_Tiket || '').trim(),
+                    Waktu_Submit: String(r.Waktu_Submit || '').trim(),
+                    Nama_Lengkap: String(r.Nama_Lengkap || '').trim(),
+                    Usia: r.Usia ?? '',
+                    Kelas: String(r.Kelas || '').trim(),
+                    Asal_SMK: String(r.Asal_SMK || '').trim(),
+                    Minat_Divisi: String(r.Minat_Divisi || '').trim(),
+                    Skor_Kristalisasi: Number(r.Skor_Kristalisasi) || 0,
+                    Skor_Spesifikasi: Number(r.Skor_Spesifikasi) || 0,
+                    Skor_Implementasi: Number(r.Skor_Implementasi) || 0,
+                    Skor_Total: Number(r.Skor_Total) || 0,
+                    Tahap_Dominan: String(r.Tahap_Dominan || 'Kristalisasi').trim(),
+                    Rekomendasi_Peran: String(r.Rekomendasi_Peran || '').trim(),
+                    Detail_Jawaban: typeof r.Detail_Jawaban === 'object' ? JSON.stringify(r.Detail_Jawaban) : String(r.Detail_Jawaban || ''),
+                    Status_Sinkronisasi: String(r.Status_Sinkronisasi || 'Local').trim()
+                };
+            },
+
+            async loadData() {
+                this.isLoading = true;
+                this.hasLoadedOnce = true;
+                App.renderView('admin');
+
+                if (navigator.onLine) {
+                    try {
+                        const res = await fetch(`${SyncManager.SCRIPT_URL}?action=read`);
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                        const json = await res.json();
+                        if (json.status === 'success' && Array.isArray(json.data)) {
+                            this.records = json.data.map(item => this.normalizeRecord(item));
+                            this.dataSource = 'sheet';
+                            this.isLoading = false;
+                            App.renderView('admin');
+                            UI.showToast(`Memuat ${this.records.length} data dari Google Sheet.`, 'success');
+                            return;
+                        }
+                    } catch (err) {
+                        console.warn('Gagal membaca Google Sheet, beralih ke data lokal:', err);
+                    }
+                }
+
+                // Fallback ke riwayat lokal
+                const localHistory = SyncManager.getHistory();
+                this.records = localHistory
+                    .filter(item => item && item.sheetPayload)
+                    .map(item => this.normalizeRecord(item.sheetPayload));
+                this.dataSource = 'local';
+                this.isLoading = false;
+                App.renderView('admin');
+                UI.showToast('Menampilkan data lokal (offline / fallback).', 'info');
+            },
+
+            detectDuplicates(list) {
+                const idCounts = {};
+                const identityCounts = {};
+
+                list.forEach(item => {
+                    const idKey = String(item.ID_Tiket || '').trim().toUpperCase();
+                    if (idKey) idCounts[idKey] = (idCounts[idKey] || 0) + 1;
+
+                    const studentKey = `${(item.Nama_Lengkap || '').toLowerCase().trim()}|${(item.Kelas || '').toLowerCase().trim()}|${(item.Asal_SMK || '').toLowerCase().trim()}`;
+                    if (item.Nama_Lengkap) identityCounts[studentKey] = (identityCounts[studentKey] || 0) + 1;
+                });
+
+                const rowReasons = new Map();
+                let dupCount = 0;
+
+                list.forEach((item, idx) => {
+                    const reasons = [];
+                    const idKey = String(item.ID_Tiket || '').trim().toUpperCase();
+                    const studentKey = `${(item.Nama_Lengkap || '').toLowerCase().trim()}|${(item.Kelas || '').toLowerCase().trim()}|${(item.Asal_SMK || '').toLowerCase().trim()}`;
+
+                    if (idKey && idCounts[idKey] > 1) reasons.push('ID Tiket Sama');
+                    if (item.Nama_Lengkap && identityCounts[studentKey] > 1) reasons.push('Siswa Sama');
+
+                    if (reasons.length > 0) {
+                        dupCount += 1;
+                        rowReasons.set(idx, reasons);
+                    }
+                });
+
+                return { rowReasons, dupCount };
+            },
+
+            getFilteredRecords() {
+                const { rowReasons } = this.detectDuplicates(this.records);
+                const q = this.searchQuery.toLowerCase().trim();
+
+                return this.records
+                    .map((item, originalIndex) => ({
+                        item,
+                        originalIndex,
+                        dupReasons: rowReasons.get(originalIndex) || []
+                    }))
+                    .filter(({ item, dupReasons }) => {
+                        if (this.onlyDuplicates && dupReasons.length === 0) return false;
+                        if (this.filterStage !== 'ALL' && item.Tahap_Dominan !== this.filterStage) return false;
+                        if (q) {
+                            const haystack = `${item.ID_Tiket} ${item.Nama_Lengkap} ${item.Kelas} ${item.Asal_SMK} ${item.Rekomendasi_Peran} ${item.Minat_Divisi}`.toLowerCase();
+                            if (!haystack.includes(q)) return false;
+                        }
+                        return true;
+                    });
+            },
+
+            setSearch(val) {
+                this.searchQuery = val;
+                App.renderView('admin');
+                const input = document.getElementById('admin-search-input');
+                if (input) {
+                    input.focus();
+                    input.setSelectionRange(val.length, val.length);
+                }
+            },
+
+            setStageFilter(val) {
+                this.filterStage = val;
+                App.renderView('admin');
+            },
+
+            toggleDuplicateFilter() {
+                this.onlyDuplicates = !this.onlyDuplicates;
+                App.renderView('admin');
+            },
+
+            openAddModal() {
+                this.editingTicketId = null;
+                this.activeModal = 'form';
+                App.renderView('admin');
+            },
+
+            openEditModal(ticketId) {
+                this.editingTicketId = ticketId;
+                this.activeModal = 'form';
+                App.renderView('admin');
+            },
+
+            openPasswordModal() {
+                this.activeModal = 'password';
+                App.renderView('admin');
+            },
+
+            openDeleteModal(ticketId) {
+                this.deletingTicketId = ticketId;
+                this.activeModal = 'delete';
+                App.renderView('admin');
+            },
+
+            closeModal() {
+                this.activeModal = null;
+                this.editingTicketId = null;
+                this.deletingTicketId = null;
+                App.renderView('admin');
+            },
+
+            async saveRecord(event) {
+                event.preventDefault();
+                const form = event.target;
+                const isEdit = Boolean(this.editingTicketId);
+                const now = new Date();
+                const pad = n => String(n).padStart(2, '0');
+
+                const skorK = Number(form.Skor_Kristalisasi.value) || 0;
+                const skorS = Number(form.Skor_Spesifikasi.value) || 0;
+                const skorI = Number(form.Skor_Implementasi.value) || 0;
+                const skorTotal = skorK + skorS + skorI;
+
+                const ticketId = isEdit
+                    ? this.editingTicketId
+                    : (form.ID_Tiket.value.trim() || `CP-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${Math.floor(100 + Math.random() * 900)}`);
+
+                const existing = isEdit ? this.records.find(r => r.ID_Tiket === ticketId) : null;
+
+                const payload = this.normalizeRecord({
+                    ID_Tiket: ticketId,
+                    Waktu_Submit: existing ? existing.Waktu_Submit : `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`,
+                    Nama_Lengkap: form.Nama_Lengkap.value.trim(),
+                    Usia: form.Usia.value,
+                    Kelas: form.Kelas.value.trim(),
+                    Asal_SMK: form.Asal_SMK.value.trim(),
+                    Minat_Divisi: form.Minat_Divisi.value,
+                    Skor_Kristalisasi: skorK,
+                    Skor_Spesifikasi: skorS,
+                    Skor_Implementasi: skorI,
+                    Skor_Total: skorTotal,
+                    Tahap_Dominan: form.Tahap_Dominan.value,
+                    Rekomendasi_Peran: form.Rekomendasi_Peran.value.trim(),
+                    Detail_Jawaban: existing ? existing.Detail_Jawaban : 'Input Manual Admin',
+                    Status_Sinkronisasi: isEdit ? 'Updated by Admin' : 'Created by Admin'
+                });
+
+                try {
+                    if (navigator.onLine) {
+                        const res = await fetch(SyncManager.SCRIPT_URL, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify({
+                                action: isEdit ? 'update' : 'create',
+                                data: payload
+                            })
+                        });
+                        const json = await res.json();
+                        if (json.status !== 'success') {
+                            throw new Error(json.message || 'Gagal menyimpan ke Google Sheet');
+                        }
+                    }
+
+                    if (isEdit) {
+                        const idx = this.records.findIndex(r => r.ID_Tiket === ticketId);
+                        if (idx >= 0) this.records[idx] = payload;
+                        UI.showToast(`Data ${ticketId} berhasil diperbarui!`, 'success');
+                    } else {
+                        this.records.unshift(payload);
+                        UI.showToast(`Data ${ticketId} berhasil ditambahkan!`, 'success');
+                    }
+
+                    this.activeModal = null;
+                    this.editingTicketId = null;
+                    App.renderView('admin');
+                } catch (err) {
+                    console.error('Admin save error:', err);
+                    UI.showToast(`Gagal menyimpan: ${err.message}`, 'error');
+                }
+            },
+
+            async confirmDeleteRecord() {
+                const ticketId = this.deletingTicketId;
+                if (!ticketId) return;
+
+                try {
+                    if (navigator.onLine && this.dataSource === 'sheet') {
+                        const res = await fetch(SyncManager.SCRIPT_URL, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify({
+                                action: 'delete',
+                                ID_Tiket: ticketId
+                            })
+                        });
+                        const json = await res.json();
+                        if (json.status !== 'success') {
+                            throw new Error(json.message || 'Gagal menghapus dari Google Sheet');
+                        }
+                    }
+
+                    this.records = this.records.filter(r => r.ID_Tiket !== ticketId);
+                    const updatedHistory = SyncManager.getHistory().filter(h => h.id !== ticketId);
+                    localStorage.setItem(SyncManager.STORAGE_KEY_RESULTS, JSON.stringify(updatedHistory));
+
+                    this.activeModal = null;
+                    this.deletingTicketId = null;
+                    UI.showToast(`Data ${ticketId} berhasil dihapus.`, 'success');
+                    App.renderView('admin');
+                } catch (err) {
+                    console.error('Admin delete error:', err);
+                    UI.showToast(`Gagal menghapus: ${err.message}`, 'error');
+                }
+            },
+
+            exportToXLSX() {
+                if (typeof XLSX === 'undefined') {
+                    UI.showToast('Library SheetJS (XLSX) belum termuat. Periksa koneksi internet.', 'error');
+                    return;
+                }
+
+                const filtered = this.getFilteredRecords().map(entry => entry.item);
+                const sourceData = filtered.length > 0 ? filtered : this.records;
+
+                if (sourceData.length === 0) {
+                    UI.showToast('Tidak ada data untuk diekspor.', 'warning');
+                    return;
+                }
+
+                const worksheet = XLSX.utils.json_to_sheet(sourceData);
+                const workbook = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(workbook, worksheet, 'Hasil_Tes_CulinaPath');
+
+                // Sesuaikan lebar kolom agar rapi saat dibuka di Excel
+                worksheet['!cols'] = [
+                    { wch: 18 }, { wch: 20 }, { wch: 24 }, { wch: 8 }, { wch: 14 },
+                    { wch: 24 }, { wch: 26 }, { wch: 16 }, { wch: 16 }, { wch: 16 },
+                    { wch: 12 }, { wch: 16 }, { wch: 28 }, { wch: 28 }, { wch: 20 }
+                ];
+
+                const now = new Date();
+                const dateStamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+                const filename = `CulinaPath_Rekap_Tes_${dateStamp}.xlsx`;
+
+                XLSX.writeFile(workbook, filename);
+                UI.showToast(`Berhasil mengekspor ${sourceData.length} baris ke ${filename}`, 'success');
+            }
+        };
+
+        /**
+         * 5. TEMPLATES VIEW (BERANDA, PROFIL, TES, MOVIE, REFERENSI, KONTAK, ADMIN)
+         */
+        const Views = {
+            beranda() {
+                return `
+                <section class="view-section space-y-10">
+                    <!-- Marquee Ticker Editorial -->
+                    <div class="border-y-2 border-espresso-900 bg-terracotta-500 text-white py-2 overflow-hidden">
+                        <div class="marquee-track font-mono text-xs uppercase tracking-widest font-bold">
+                            <span class="mx-6">✦ DONALD E. SUPER CAREER DEVELOPMENT</span>
+                            <span class="mx-6">✦ KHUSUS SISWA SMK KULINER USIA 16–17 TAHUN</span>
+                            <span class="mx-6">✦ TAHAP EXPLORATION: CRYSTALLIZING • SPECIFYING • IMPLEMENTING</span>
+                            <span class="mx-6">✦ AUTO-SYNC GOOGLE SHEETS & OFFLINE READY</span>
+                            <span class="mx-6">✦ DONALD E. SUPER CAREER DEVELOPMENT</span>
+                            <span class="mx-6">✦ KHUSUS SISWA SMK KULINER USIA 16–17 TAHUN</span>
+                            <span class="mx-6">✦ TAHAP EXPLORATION: CRYSTALLIZING • SPECIFYING • IMPLEMENTING</span>
+                            <span class="mx-6">✦ AUTO-SYNC GOOGLE SHEETS & OFFLINE READY</span>
+                        </div>
+                    </div>
+
+                    <!-- Asymmetric Editorial Hero -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-block px-3 py-1 bg-beige-200 border-2 border-espresso-900 font-mono text-xs font-bold uppercase tracking-wider">
+                                EDISI VOKASI // TATA BOGA & KULINER
+                            </div>
+                            <h2 class="font-serif font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-espresso-900">
+                                Rancang Peta Karir <span class="italic font-normal text-terracotta-500 underline decoration-2 underline-offset-4">Dapur & Kuliner</span> Sejak Bangku SMK.
+                            </h2>
+                            <p class="text-base sm:text-lg text-espresso-800/90 leading-relaxed max-w-xl">
+                                Berdasarkan teori perkembangan karir <strong>Donald E. Super</strong>, usia 16–17 tahun adalah fase krusial <em>Exploration</em>—saat kamu mengkristalkan konsep diri vokasional sebelum terjun ke PKL dan industri F&B profesional.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-4 pt-2">
+                                <button onclick="App.navigate('tes')" class="btn-tactile bg-terracotta-500 text-white px-6 py-3.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-2.5">
+                                    <span>MULAI TES KARIR SEKARANG</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                                <button onclick="App.navigate('profil')" class="btn-tactile bg-beige-50 text-espresso-900 px-5 py-3.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider">
+                                    LIHAT ARSIP TIKET
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Kitchen Order Ticket Card -->
+                        <div class="lg:col-span-5">
+                            <div class="editorial-card p-6 space-y-4">
+                                <div class="flex items-center justify-between kitchen-divider pb-3">
+                                    <span class="font-mono text-xs font-bold uppercase">KITCHEN ORDER TICKET</span>
+                                    <span class="font-mono text-xs px-2 py-0.5 bg-espresso-900 text-beige-50">#AGE 16-17</span>
+                                </div>
+                                <div class="space-y-3 font-mono text-xs">
+                                    <div class="flex justify-between">
+                                        <span class="text-espresso-800/70">KERANGKA TEORI</span>
+                                        <span class="font-bold text-right">Donald E. Super (1990)</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-espresso-800/70">FOKUS TAHAPAN</span>
+                                        <span class="font-bold text-right">Exploration Stage</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-espresso-800/70">PENYIMPANAN</span>
+                                        <span class="font-bold text-emerald-700 text-right">Google Sheet + Offline</span>
+                                    </div>
+                                </div>
+                                <div class="kitchen-divider pt-2"></div>
+                                <div class="space-y-2.5 pt-1">
+                                    <div class="p-3 bg-beige-100 border border-espresso-900">
+                                        <span class="font-mono text-[10px] font-bold text-terracotta-600 block">01. CRYSTALLIZING</span>
+                                        <p class="text-xs mt-0.5">Mengenali minat dasar & kekuatan tangan di stasiun dapur.</p>
+                                    </div>
+                                    <div class="p-3 bg-beige-100 border border-espresso-900">
+                                        <span class="font-mono text-[10px] font-bold text-terracotta-600 block">02. SPECIFYING</span>
+                                        <p class="text-xs mt-0.5">Mengerucutkan jalur: Hot Kitchen, Pastry, Service, atau Wirausaha.</p>
+                                    </div>
+                                    <div class="p-3 bg-beige-100 border border-espresso-900">
+                                        <span class="font-mono text-[10px] font-bold text-terracotta-600 block">03. IMPLEMENTING</span>
+                                        <p class="text-xs mt-0.5">Menyiapkan portofolio PKL, sertifikasi BNSP, dan langkah pasca-SMK.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                `;
+            },
+
+            profil() {
+                const profile = SyncManager.getProfile();
+                const history = SyncManager.getHistory();
+
+                return `
+                <section class="view-section space-y-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-espresso-900 pb-4">
+                        <div>
+                            <span class="font-mono text-xs uppercase tracking-widest text-terracotta-600 font-bold">02 // DOSSIER PESERTA</span>
+                            <h2 class="font-serif font-black text-3xl sm:text-4xl text-espresso-900 mt-1">Profil & Arsip Hasil Tes</h2>
+                        </div>
+                        <button onclick="App.quizState.step = 0; App.navigate('tes');" class="btn-tactile bg-terracotta-500 text-white px-4 py-2.5 font-mono text-xs font-bold uppercase">
+                            <i class="fa-solid fa-pen-to-square mr-1.5"></i> ISI IDENTITAS & TES BARU
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <!-- Kartu Identitas -->
+                        <div class="lg:col-span-5 editorial-card p-6 space-y-4 h-fit">
+                            <div class="flex items-center justify-between kitchen-divider pb-3">
+                                <span class="font-mono text-xs font-bold uppercase">KARTU IDENTITAS SISWA</span>
+                                <span class="px-2 py-0.5 bg-beige-200 border border-espresso-900 font-mono text-[10px] font-bold">SMK KULINER</span>
+                            </div>
+                            <div class="space-y-3 text-sm">
+                                <div>
+                                    <span class="font-mono text-[10px] uppercase text-espresso-800/60 block">NAMA LENGKAP</span>
+                                    <span class="font-bold text-base">${profile.nama || 'Belum diisi (Isi saat mulai Tes)'}</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <span class="font-mono text-[10px] uppercase text-espresso-800/60 block">USIA</span>
+                                        <span class="font-semibold">${profile.usia || '-'}</span>
+                                    </div>
+                                    <div>
+                                        <span class="font-mono text-[10px] uppercase text-espresso-800/60 block">KELAS</span>
+                                        <span class="font-semibold">${profile.kelas || '-'}</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <span class="font-mono text-[10px] uppercase text-espresso-800/60 block">ASAL SEKOLAH</span>
+                                    <span class="font-semibold">${profile.sekolah || '-'}</span>
+                                </div>
+                                <div>
+                                    <span class="font-mono text-[10px] uppercase text-espresso-800/60 block">MINAT DIVISI AWAL</span>
+                                    <span class="inline-block mt-1 px-2.5 py-1 bg-terracotta-100 border border-espresso-900 font-mono text-xs font-bold">${profile.minatUtama || '-'}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Riwayat Tiket -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-mono text-xs font-bold uppercase tracking-wider">RIWAYAT ASESMEN TERSIMPAN (${history.length})</h3>
+                                <button onclick="SyncManager.triggerManualSync()" class="font-mono text-xs underline text-terracotta-600 font-bold">Sync Ulang Sheet</button>
+                            </div>
+
+                            ${history.length === 0 ? `
+                                <div class="editorial-card p-8 text-center space-y-3">
+                                    <p class="font-serif text-xl font-bold">Belum ada tiket asesmen.</p>
+                                    <p class="text-sm text-espresso-800/80">Silakan selesaikan Tes Karir terlebih dahulu. Hasilmu akan otomatis tersimpan di sini dan di Google Sheets.</p>
+                                    <button onclick="App.navigate('tes')" class="btn-tactile bg-terracotta-500 text-white px-5 py-2.5 font-mono text-xs font-bold uppercase mt-2">
+                                        MULAI TES SEKARANG
+                                    </button>
+                                </div>
+                            ` : history.map(item => `
+                                <div class="editorial-card p-5 space-y-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 kitchen-divider pb-2.5">
+                                        <div>
+                                            <span class="font-mono text-xs font-bold bg-espresso-900 text-beige-50 px-2 py-0.5">${item.id}</span>
+                                            <span class="font-mono text-xs text-espresso-800/70 ml-2">${item.date}</span>
+                                        </div>
+                                        <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 border border-espresso-900 ${item.synced ? 'bg-emerald-200 text-espresso-900' : 'bg-amber-200 text-espresso-900'}">
+                                            ${item.synced ? '✓ TERSIMPAN DI SHEET' : '⏳ ANTREAN SYNC'}
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                        <div>
+                                            <span class="font-mono text-[10px] uppercase text-terracotta-600 font-bold block">${item.stageTitle}</span>
+                                            <h4 class="font-serif font-bold text-lg">${item.dominantTrack}</h4>
+                                            <p class="text-xs text-espresso-800/80">Peserta: <strong>${item.studentName}</strong> (${item.studentClass})</p>
+                                        </div>
+                                        <div class="text-left sm:text-right font-mono">
+                                            <span class="text-2xl font-bold text-espresso-900">${item.totalScore}</span>
+                                            <span class="text-xs text-espresso-800/70">/${item.maxScore} (${item.percentage}%)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+                `;
+            },
+
+            tes() {
+                const profile = SyncManager.getProfile();
+
+                // TAHAP 0: FORM INPUT IDENTITAS SEBELUM MULAI TES
+                if (App.quizState.step === 0) {
+                    return `
+                    <section class="view-section max-w-2xl mx-auto space-y-6">
+                        <div class="border-b-2 border-espresso-900 pb-4">
+                            <span class="font-mono text-xs font-bold uppercase tracking-widest text-terracotta-600">TAHAP 01 // REGISTRASI PESERTA</span>
+                            <h2 class="font-serif font-black text-3xl sm:text-4xl mt-1">Identitas Siswa SMK Kuliner</h2>
+                            <p class="text-sm text-espresso-800/80 mt-1">Lengkapi data dirimu sebelum memulai 5 butir asesmen karir. Hasil tes akan otomatis tercatat ke Google Sheet.</p>
+                        </div>
+
+                        <form onsubmit="App.startQuizWithIdentity(event)" class="editorial-card p-6 sm:p-8 space-y-5">
+                            <div>
+                                <label class="block font-mono text-xs font-bold uppercase mb-1.5">Nama Lengkap Siswa *</label>
+                                <input type="text" name="nama" required value="${profile.nama || ''}" placeholder="Contoh: Alya Putri Ramadhani"
+                                    class="w-full px-3.5 py-2.5 bg-beige-50 border-2 border-espresso-900 text-sm focus:outline-none focus:bg-terracotta-50" />
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block font-mono text-xs font-bold uppercase mb-1.5">Usia *</label>
+                                    <select name="usia" class="w-full px-3.5 py-2.5 bg-beige-50 border-2 border-espresso-900 text-sm focus:outline-none focus:bg-terracotta-50">
+                                        <option value="16 Tahun" ${profile.usia === '16 Tahun' ? 'selected' : ''}>16 Tahun</option>
+                                        <option value="17 Tahun" ${profile.usia === '17 Tahun' ? 'selected' : ''}>17 Tahun</option>
+                                        <option value="18 Tahun" ${profile.usia === '18 Tahun' ? 'selected' : ''}>18 Tahun</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block font-mono text-xs font-bold uppercase mb-1.5">Kelas & Rombel *</label>
+                                    <input type="text" name="kelas" required value="${profile.kelas || ''}" placeholder="Contoh: XI Kuliner 2"
+                                        class="w-full px-3.5 py-2.5 bg-beige-50 border-2 border-espresso-900 text-sm focus:outline-none focus:bg-terracotta-50" />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block font-mono text-xs font-bold uppercase mb-1.5">Asal SMK *</label>
+                                <input type="text" name="sekolah" required value="${profile.sekolah || ''}" placeholder="Contoh: SMK Negeri 6 Yogyakarta"
+                                    class="w-full px-3.5 py-2.5 bg-beige-50 border-2 border-espresso-900 text-sm focus:outline-none focus:bg-terracotta-50" />
+                            </div>
+
+                            <div>
+                                <label class="block font-mono text-xs font-bold uppercase mb-1.5">Minat Divisi Kuliner Awal *</label>
+                                <select name="minatUtama" class="w-full px-3.5 py-2.5 bg-beige-50 border-2 border-espresso-900 text-sm focus:outline-none focus:bg-terracotta-50">
+                                    <option value="Culinary Arts & Hot Kitchen" ${profile.minatUtama === 'Culinary Arts & Hot Kitchen' ? 'selected' : ''}>Culinary Arts & Hot Kitchen</option>
+                                    <option value="Pastry & Bakery Artisan" ${profile.minatUtama === 'Pastry & Bakery Artisan' ? 'selected' : ''}>Pastry & Bakery Artisan</option>
+                                    <option value="F&B Management & Hospitality" ${profile.minatUtama === 'F&B Management & Hospitality' ? 'selected' : ''}>F&B Management & Hospitality</option>
+                                    <option value="Culinary Entrepreneurship" ${profile.minatUtama === 'Culinary Entrepreneurship' ? 'selected' : ''}>Culinary Entrepreneurship (Wirausaha)</option>
+                                </select>
+                            </div>
+
+                            <div class="pt-2">
+                                <button type="submit" class="w-full btn-tactile bg-terracotta-500 text-white py-3.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider">
+                                    SIMPAN IDENTITAS & MULAI TES <i class="fa-solid fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+                    `;
+                }
+
+                // TAHAP 1..5: PERTANYAAN ASESMEN
+                if (App.quizState.step >= 1 && App.quizState.step <= QuizData.questions.length) {
+                    const qIndex = App.quizState.step - 1;
+                    const q = QuizData.questions[qIndex];
+                    const progress = Math.round((App.quizState.step / QuizData.questions.length) * 100);
+
+                    return `
+                    <section class="view-section max-w-3xl mx-auto space-y-6">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span>PESERTA: <strong>${profile.nama}</strong> (${profile.kelas})</span>
+                            <span class="font-bold text-terracotta-600">SOAL ${App.quizState.step} / ${QuizData.questions.length}</span>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full h-3 bg-beige-200 border-2 border-espresso-900">
+                            <div class="h-full bg-terracotta-500 transition-all duration-300" style="width: ${progress}%"></div>
+                        </div>
+
+                        <div class="editorial-card p-6 sm:p-8 space-y-6">
+                            <div class="space-y-2">
+                                <span class="inline-block px-2.5 py-1 bg-beige-200 border border-espresso-900 font-mono text-[11px] font-bold">
+                                    ${q.dimension}
+                                </span>
+                                <h3 class="font-serif font-bold text-2xl sm:text-3xl leading-snug text-espresso-900">
+                                    ${q.text}
+                                </h3>
+                            </div>
+
+                            <div class="space-y-3">
+                                ${q.options.map((opt, idx) => `
+                                    <button onclick="App.selectAnswer(${idx})"
+                                        class="w-full text-left p-4 editorial-card-interactive bg-beige-50 border-2 border-espresso-900 flex items-start gap-3.5 group">
+                                        <span class="w-7 h-7 shrink-0 bg-espresso-900 text-beige-50 group-hover:bg-terracotta-500 font-mono text-xs font-bold flex items-center justify-center mt-0.5">
+                                            ${String.fromCharCode(65 + idx)}
+                                        </span>
+                                        <span class="text-sm sm:text-base font-medium leading-relaxed">${opt.text}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </section>
+                    `;
+                }
+
+                // TAHAP 99: TIKET HASIL & STATUS SINKRONISASI GOOGLE SHEETS
+                const res = App.quizState.lastResult;
+                if (!res) {
+                    App.quizState.step = 0;
+                    return this.tes();
+                }
+
+                const interp = QuizData.getStageInterpretation(res.totalScore);
+                const sp = res.sheetPayload || {};
+
+                return `
+                <section class="view-section max-w-3xl mx-auto space-y-6">
+                    <div class="editorial-card p-6 sm:p-8 space-y-6">
+                        <!-- Header Tiket -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 kitchen-divider pb-4">
+                            <div>
+                                <span class="font-mono text-xs text-espresso-800/70 block">KITCHEN CAREER TICKET</span>
+                                <span class="font-mono text-lg font-bold">${res.id}</span>
+                            </div>
+                            <div class="px-3 py-1.5 border-2 border-espresso-900 font-mono text-xs font-bold ${res.synced ? 'bg-emerald-200 text-espresso-900' : 'bg-amber-200 text-espresso-900'}">
+                                ${res.synced ? '✓ TERSIMPAN DI GOOGLE SHEET' : '⏳ MENYIMPAN / ANTREAN OFFLINE'}
+                            </div>
+                        </div>
+
+                        <!-- Identitas & Skor Utama -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center bg-beige-100 p-4 border-2 border-espresso-900">
+                            <div class="sm:col-span-2 space-y-1">
+                                <span class="font-mono text-[10px] uppercase text-espresso-800/70 block">PESERTA ASESMEN</span>
+                                <h3 class="font-serif font-black text-2xl">${res.studentName}</h3>
+                                <p class="font-mono text-xs">${sp.Kelas || '-'} • ${sp.Asal_SMK || '-'} (${sp.Usia || '-'} Thn)</p>
+                            </div>
+                            <div class="sm:text-right border-t sm:border-t-0 pt-3 sm:pt-0 border-espresso-900/20">
+                                <span class="font-mono text-[10px] uppercase text-espresso-800/70 block">SKOR TOTAL</span>
+                                <span class="font-serif font-black text-4xl text-terracotta-600">${res.totalScore}</span>
+                                <span class="font-mono text-xs font-bold">/${res.maxScore} (${res.percentage}%)</span>
+                            </div>
+                        </div>
+
+                        <!-- Rincian Skor Dimensi Donald E. Super -->
+                        <div class="grid grid-cols-3 gap-3 text-center font-mono">
+                            <div class="p-3 bg-beige-50 border-2 border-espresso-900">
+                                <span class="text-[10px] text-espresso-800/70 block">KRISTALISASI</span>
+                                <span class="text-xl font-bold">${sp.Skor_Kristalisasi ?? 0}</span>
+                            </div>
+                            <div class="p-3 bg-beige-50 border-2 border-espresso-900">
+                                <span class="text-[10px] text-espresso-800/70 block">SPESIFIKASI</span>
+                                <span class="text-xl font-bold">${sp.Skor_Spesifikasi ?? 0}</span>
+                            </div>
+                            <div class="p-3 bg-beige-50 border-2 border-espresso-900">
+                                <span class="text-[10px] text-espresso-800/70 block">IMPLEMENTASI</span>
+                                <span class="text-xl font-bold">${sp.Skor_Implementasi ?? 0}</span>
+                            </div>
+                        </div>
+
+                        <!-- Interpretasi & Rekomendasi Peran -->
+                        <div class="space-y-4">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 border border-espresso-900 font-mono text-xs font-bold ${interp.badgeColor}">
+                                    TAHAP SUPER: ${interp.stage}
+                                </span>
+                                <h4 class="font-serif font-bold text-2xl mt-2">Rekomendasi Jalur: ${res.dominantTrack}</h4>
+                            </div>
+
+                            <p class="text-sm sm:text-base leading-relaxed text-espresso-800">
+                                ${interp.summary}
+                            </p>
+
+                            <div class="p-4 bg-terracotta-50 border-l-4 border-terracotta-500 text-sm space-y-1">
+                                <span class="font-mono text-xs font-bold text-terracotta-700 block">LANGKAH AKSI PKL & LULUS SMK:</span>
+                                <p>${interp.recommendation}</p>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Aksi -->
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="App.quizState.step = 0; App.renderView('tes');" class="btn-tactile bg-beige-50 text-espresso-900 px-5 py-3 font-mono text-xs font-bold uppercase">
+                                ULANGI TES
+                            </button>
+                            <button onclick="App.navigate('profil')" class="btn-tactile bg-terracotta-500 text-white px-5 py-3 font-mono text-xs font-bold uppercase">
+                                LIHAT ARSIP DI PROFIL
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                `;
+            },
+
+            movie() {
+                const films = [
+                    {
+                        title: "Burnt (2015)",
+                        tag: "KITCHEN DISCIPLINE & RESILIENCE",
+                        desc: "Menyoroti standar perfeksionisme dapur fine dining, manajemen tekanan tinggi, dan pentingnya kerja tim di brigade dapur."
+                    },
+                    {
+                        title: "Chef (2014)",
+                        tag: "CULINARY ENTREPRENEURSHIP",
+                        desc: "Perjalanan membangun kembali kreativitas kuliner melalui konsep food truck mandiri dan kekuatan media sosial."
+                    },
+                    {
+                        title: "Jiro Dreams of Sushi (2011)",
+                        tag: "MASTERY & VOCATIONAL DEDICATION",
+                        desc: "Dokumenter tentang dedikasi seumur hidup mengasah satu spesialisasi teknik kuliner hingga mencapai tingkat maestro."
+                    }
+                ];
+
+                return `
+                <section class="view-section space-y-8">
+                    <div class="border-b-2 border-espresso-900 pb-4">
+                        <span class="font-mono text-xs uppercase tracking-widest text-terracotta-600 font-bold">04 // SINEMA VOKASIONAL</span>
+                        <h2 class="font-serif font-black text-3xl sm:text-4xl mt-1">Kurasi Film Inspirasi Karir Kuliner</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        ${films.map((f, i) => `
+                            <article class="editorial-card p-6 flex flex-col justify-between space-y-4">
+                                <div class="space-y-3">
+                                    <span class="font-mono text-xs font-bold px-2 py-0.5 bg-terracotta-500 text-white">FILM 0${i + 1}</span>
+                                    <h3 class="font-serif font-bold text-2xl">${f.title}</h3>
+                                    <span class="font-mono text-[10px] font-bold text-terracotta-600 block">${f.tag}</span>
+                                    <p class="text-sm text-espresso-800/90 leading-relaxed">${f.desc}</p>
+                                </div>
+                                <div class="pt-3 border-t border-dashed border-beige-300 font-mono text-[11px] text-espresso-800/70">
+                                    REFLEKSI: IDENTIFIKASI PERAN BRIGADE DAPUR
+                                </div>
+                            </article>
+                        `).join('')}
+                    </div>
+                </section>
+                `;
+            },
+
+            referensi() {
+                const refs = [
+                    {
+                        code: "REF-01",
+                        title: "Life-Span, Life-Space Approach to Career Development",
+                        author: "Donald E. Super (1990)",
+                        note: "Landasan utama tahap Exploration (usia 15–24 tahun) yang mencakup proses crystallizing, specifying, dan implementing pilihan vokasional."
+                    },
+                    {
+                        code: "REF-02",
+                        title: "SKKNI Bidang Jasa Boga & Perhotelan",
+                        author: "Kemnaker RI & BNSP",
+                        note: "Acuan standar kompetensi kerja nasional bagi lulusan SMK Kuliner untuk posisi Commis Chef, Baker, dan F&B Service."
+                    },
+                    {
+                        code: "REF-03",
+                        title: "The Professional Chef",
+                        author: "The Culinary Institute of America (CIA)",
+                        note: "Panduan fundamental teknik dapur, higiene sanitasi, manajemen mise en place, dan struktur brigade dapur modern."
+                    }
+                ];
+
+                return `
+                <section class="view-section space-y-8">
+                    <div class="border-b-2 border-espresso-900 pb-4">
+                        <span class="font-mono text-xs uppercase tracking-widest text-terracotta-600 font-bold">05 // PUSTAKA & RUJUKAN</span>
+                        <h2 class="font-serif font-black text-3xl sm:text-4xl mt-1">Referensi Akademik & Industri</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${refs.map(r => `
+                            <div class="editorial-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div class="space-y-1.5">
+                                    <span class="font-mono text-xs font-bold text-terracotta-600">${r.code} // ${r.author}</span>
+                                    <h3 class="font-serif font-bold text-xl">${r.title}</h3>
+                                    <p class="text-sm text-espresso-800/85 max-w-3xl">${r.note}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+                `;
+            },
+
+            kontak() {
+                return `
+                <section class="view-section max-w-2xl mx-auto space-y-6">
+                    <div class="border-b-2 border-espresso-900 pb-4">
+                        <span class="font-mono text-xs uppercase tracking-widest text-terracotta-600 font-bold">06 // KONSELING BKK & BK</span>
+                        <h2 class="font-serif font-black text-3xl sm:text-4xl mt-1">Hubungi Konselor Karir SMK</h2>
+                        <p class="text-sm text-espresso-800/80 mt-1">Konsultasikan penempatan PKL, pemilihan sertifikasi BNSP, atau rencana studi lanjut kuliner.</p>
+                    </div>
+
+                    <form onsubmit="App.submitDummyContact(event)" class="editorial-card p-6 sm:p-8 space-y-4">
+                        <div>
+                            <label class="block font-mono text-xs font-bold uppercase mb-1.5">Nama Siswa</label>
+                            <input type="text" required placeholder="Nama lengkapmu" class="w-full px-3.5 py-2.5 bg-beige-50 border-2 border-espresso-900 text-sm" />
+                        </div>
+                        <div>
+                            <label class="block font-mono text-xs font-bold uppercase mb-1.5">Topik Konsultasi</label>
+                            <select class="w-full px-3.5 py-2.5 bg-beige-50 border-2 border-espresso-900 text-sm">
+                                <option>Penempatan PKL Hotel / Restoran</option>
+                                <option>Konsultasi Hasil Tes Donald E. Super</option>
+                                <option>Persiapan Wirausaha Kuliner Siswa</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-mono text-xs font-bold uppercase mb-1.5">Pesan / Pertanyaan</label>
+                            <textarea rows="3" required placeholder="Tuliskan pertanyaanmu di sini..." class="w-full px-3.5 py-2.5 bg-beige-50 border-2 border-espresso-900 text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="btn-tactile bg-terracotta-500 text-white px-6 py-3 font-mono text-xs font-bold uppercase">
+                            KIRIM PESAN KONSELING <i class="fa-solid fa-paper-plane ml-1.5"></i>
+                        </button>
+                    </form>
+                </section>
+                `;
+            },
+
+            admin() {
+                // 1. Layar Login Admin
+                if (!AdminManager.isAuthenticated) {
+                    return `
+                    <section class="view-section max-w-md mx-auto space-y-6">
+                        <div class="border-b-2 border-espresso-900 pb-4 text-center">
+                            <span class="font-mono text-xs uppercase tracking-widest text-terracotta-600 font-bold">07 // AREA TERBATAS</span>
+                            <h2 class="font-serif font-black text-3xl mt-1">Login Panel Admin</h2>
+                            <p class="text-sm text-espresso-800/80 mt-1">Kelola rekap hasil tes, deteksi duplikat, dan ekspor laporan Excel (.xlsx).</p>
+                        </div>
+
+                        <form onsubmit="AdminManager.login(event)" class="editorial-card p-6 sm:p-8 space-y-5">
+                            <div>
+                                <label class="block font-mono text-xs font-bold uppercase mb-1.5">Password Admin</label>
+                                <input type="password" name="password" required placeholder="Masukkan password admin"
+                                    class="w-full px-3.5 py-2.5 bg-beige-50 border-2 border-espresso-900 text-sm focus:outline-none focus:bg-terracotta-50" />
+                                <p class="font-mono text-[10px] text-espresso-800/60 mt-2">Password awal: <strong>admin123</strong></p>
+                            </div>
+                            <button type="submit" class="w-full btn-tactile bg-terracotta-500 text-white py-3 font-mono text-xs font-bold uppercase tracking-wider">
+                                MASUK DASHBOARD <i class="fa-solid fa-lock-open ml-1.5"></i>
+                            </button>
+                        </form>
+                    </section>
+                    `;
+                }
+
+                // 2. Hitung Statistik & Deteksi Duplikat
+                const all = AdminManager.records;
+                const { dupCount } = AdminManager.detectDuplicates(all);
+                const filtered = AdminManager.getFilteredRecords();
+
+                const total = all.length;
+                const avgTotal = total > 0 ? (all.reduce((s, r) => s + r.Skor_Total, 0) / total).toFixed(1) : '0.0';
+                const avgK = total > 0 ? (all.reduce((s, r) => s + r.Skor_Kristalisasi, 0) / total) : 0;
+                const avgS = total > 0 ? (all.reduce((s, r) => s + r.Skor_Spesifikasi, 0) / total) : 0;
+                const avgI = total > 0 ? (all.reduce((s, r) => s + r.Skor_Implementasi, 0) / total) : 0;
+
+                const stageCounts = { Kristalisasi: 0, Spesifikasi: 0, Implementasi: 0 };
+                const trackCounts = {};
+                all.forEach(r => {
+                    if (stageCounts[r.Tahap_Dominan] !== undefined) stageCounts[r.Tahap_Dominan] += 1;
+                    const t = r.Rekomendasi_Peran || 'Belum Diketahui';
+                    trackCounts[t] = (trackCounts[t] || 0) + 1;
+                });
+
+                const sortedStages = Object.entries(stageCounts).sort((a, b) => b[1] - a[1]);
+                const topStage = total > 0 ? sortedStages[0][0] : '-';
+                const sortedTracks = Object.entries(trackCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+
+                // Modal Active Content
+                let modalHTML = '';
+                if (AdminManager.activeModal === 'form') {
+                    const isEdit = Boolean(AdminManager.editingTicketId);
+                    const rec = isEdit
+                        ? (all.find(r => r.ID_Tiket === AdminManager.editingTicketId) || {})
+                        : {};
+
+                    modalHTML = `
+                    <div class="fixed inset-0 z-50 bg-espresso-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+                        <div class="editorial-card w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 space-y-4">
+                            <div class="flex items-center justify-between kitchen-divider pb-3">
+                                <h3 class="font-serif font-bold text-2xl">${isEdit ? 'Edit Data Hasil Tes' : 'Tambah Data Baru'}</h3>
+                                <button onclick="AdminManager.closeModal()" class="w-8 h-8 border-2 border-espresso-900 bg-beige-100 hover:bg-terracotta-500 hover:text-white font-mono text-xs font-bold">X</button>
+                            </div>
+                            <form onsubmit="AdminManager.saveRecord(event)" class="space-y-4 text-sm">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block font-mono text-[10px] font-bold uppercase mb-1">ID Tiket ${isEdit ? '(Tetap)' : '(Opsional/Otomatis)'}</label>
+                                        <input type="text" name="ID_Tiket" value="${rec.ID_Tiket || ''}" ${isEdit ? 'readonly' : ''} placeholder="Otomatis jika kosong"
+                                            class="w-full px-3 py-2 bg-beige-100 border-2 border-espresso-900 font-mono text-xs" />
+                                    </div>
+                                    <div>
+                                        <label class="block font-mono text-[10px] font-bold uppercase mb-1">Nama Lengkap *</label>
+                                        <input type="text" name="Nama_Lengkap" required value="${rec.Nama_Lengkap || ''}"
+                                            class="w-full px-3 py-2 bg-beige-50 border-2 border-espresso-900" />
+                                    </div>
+                                    <div>
+                                        <label class="block font-mono text-[10px] font-bold uppercase mb-1">Usia</label>
+                                        <input type="number" name="Usia" value="${rec.Usia || 16}"
+                                            class="w-full px-3 py-2 bg-beige-50 border-2 border-espresso-900" />
+                                    </div>
+                                    <div>
+                                        <label class="block font-mono text-[10px] font-bold uppercase mb-1">Kelas *</label>
+                                        <input type="text" name="Kelas" required value="${rec.Kelas || ''}"
+                                            class="w-full px-3 py-2 bg-beige-50 border-2 border-espresso-900" />
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label class="block font-mono text-[10px] font-bold uppercase mb-1">Asal SMK *</label>
+                                        <input type="text" name="Asal_SMK" required value="${rec.Asal_SMK || ''}"
+                                            class="w-full px-3 py-2 bg-beige-50 border-2 border-espresso-900" />
+                                    </div>
+                                    <div>
+                                        <label class="block font-mono text-[10px] font-bold uppercase mb-1">Minat Divisi</label>
+                                        <select name="Minat_Divisi" class="w-full px-3 py-2 bg-beige-50 border-2 border-espresso-900">
+                                            ${['Culinary Arts & Hot Kitchen', 'Pastry & Bakery Artisan', 'F&B Management & Hospitality', 'Culinary Entrepreneurship'].map(opt =>
+                                                `<option value="${opt}" ${rec.Minat_Divisi === opt ? 'selected' : ''}>${opt}</option>`
+                                            ).join('')}
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block font-mono text-[10px] font-bold uppercase mb-1">Tahap Dominan</label>
+                                        <select name="Tahap_Dominan" class="w-full px-3 py-2 bg-beige-50 border-2 border-espresso-900">
+                                            ${['Kristalisasi', 'Spesifikasi', 'Implementasi'].map(opt =>
+                                                `<option value="${opt}" ${rec.Tahap_Dominan === opt ? 'selected' : ''}>${opt}</option>`
+                                            ).join('')}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <div>
+                                        <label class="block font-mono text-[10px] font-bold uppercase mb-1">Skor Kristalisasi</label>
+                                        <input type="number" name="Skor_Kristalisasi" min="0" max="20" value="${rec.Skor_Kristalisasi ?? 0}"
+                                            class="w-full px-3 py-2 bg-beige-50 border-2 border-espresso-900 font-mono" />
+                                    </div>
+                                    <div>
+                                        <label class="block font-mono text-[10px] font-bold uppercase mb-1">Skor Spesifikasi</label>
+                                        <input type="number" name="Skor_Spesifikasi" min="0" max="20" value="${rec.Skor_Spesifikasi ?? 0}"
+                                            class="w-full px-3 py-2 bg-beige-50 border-2 border-espresso-900 font-mono" />
+                                    </div>
+                                    <div>
+                                        <label class="block font-mono text-[10px] font-bold uppercase mb-1">Skor Implementasi</label>
+                                        <input type="number" name="Skor_Implementasi" min="0" max="20" value="${rec.Skor_Implementasi ?? 0}"
+                                            class="w-full px-3 py-2 bg-beige-50 border-2 border-espresso-900 font-mono" />
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block font-mono text-[10px] font-bold uppercase mb-1">Rekomendasi Peran / Jalur</label>
+                                    <input type="text" name="Rekomendasi_Peran" value="${rec.Rekomendasi_Peran || 'Culinary Arts & Hot Kitchen'}"
+                                        class="w-full px-3 py-2 bg-beige-50 border-2 border-espresso-900" />
+                                </div>
+                                <div class="flex justify-end gap-2 pt-2">
+                                    <button type="button" onclick="AdminManager.closeModal()" class="btn-tactile bg-beige-100 px-4 py-2 font-mono text-xs font-bold uppercase">Batal</button>
+                                    <button type="submit" class="btn-tactile bg-terracotta-500 text-white px-5 py-2 font-mono text-xs font-bold uppercase">Simpan Data</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    `;
+                } else if (AdminManager.activeModal === 'password') {
+                    modalHTML = `
+                    <div class="fixed inset-0 z-50 bg-espresso-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+                        <div class="editorial-card w-full max-w-md p-6 space-y-4">
+                            <div class="flex items-center justify-between kitchen-divider pb-3">
+                                <h3 class="font-serif font-bold text-2xl">Ganti Password Admin</h3>
+                                <button onclick="AdminManager.closeModal()" class="w-8 h-8 border-2 border-espresso-900 bg-beige-100 hover:bg-terracotta-500 hover:text-white font-mono text-xs font-bold">X</button>
+                            </div>
+                            <form onsubmit="AdminManager.changePassword(event)" class="space-y-4 text-sm">
+                                <div>
+                                    <label class="block font-mono text-[10px] font-bold uppercase mb-1">Password Lama</label>
+                                    <input type="password" name="oldPassword" required class="w-full px-3 py-2 bg-beige-50 border-2 border-espresso-900" />
+                                </div>
+                                <div>
+                                    <label class="block font-mono text-[10px] font-bold uppercase mb-1">Password Baru</label>
+                                    <input type="password" name="newPassword" required minlength="4" class="w-full px-3 py-2 bg-beige-50 border-2 border-espresso-900" />
+                                </div>
+                                <div>
+                                    <label class="block font-mono text-[10px] font-bold uppercase mb-1">Konfirmasi Password Baru</label>
+                                    <input type="password" name="confirmPassword" required minlength="4" class="w-full px-3 py-2 bg-beige-50 border-2 border-espresso-900" />
+                                </div>
+                                <div class="flex justify-end gap-2 pt-2">
+                                    <button type="button" onclick="AdminManager.closeModal()" class="btn-tactile bg-beige-100 px-4 py-2 font-mono text-xs font-bold uppercase">Batal</button>
+                                    <button type="submit" class="btn-tactile bg-terracotta-500 text-white px-5 py-2 font-mono text-xs font-bold uppercase">Simpan Password</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    `;
+                } else if (AdminManager.activeModal === 'delete') {
+                    modalHTML = `
+                    <div class="fixed inset-0 z-50 bg-espresso-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+                        <div class="editorial-card w-full max-w-sm p-6 space-y-4 text-center">
+                            <div class="w-12 h-12 mx-auto bg-terracotta-100 border-2 border-espresso-900 flex items-center justify-center text-terracotta-600">
+                                <i class="fa-solid fa-trash-can text-lg"></i>
+                            </div>
+                            <h3 class="font-serif font-bold text-xl">Hapus Data Hasil Tes?</h3>
+                            <p class="text-xs font-mono text-espresso-800/80">ID Tiket: <strong>${AdminManager.deletingTicketId}</strong></p>
+                            <div class="flex justify-center gap-3 pt-2">
+                                <button onclick="AdminManager.closeModal()" class="btn-tactile bg-beige-100 px-4 py-2 font-mono text-xs font-bold uppercase">Batal</button>
+                                <button onclick="AdminManager.confirmDeleteRecord()" class="btn-tactile bg-espresso-900 text-white px-5 py-2 font-mono text-xs font-bold uppercase">Ya, Hapus</button>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                }
+
+                return `
+                <section class="view-section space-y-6">
+                    ${modalHTML}
+
+                    <!-- Header Dashboard -->
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b-2 border-espresso-900 pb-4">
+                        <div>
+                            <span class="font-mono text-xs uppercase tracking-widest text-terracotta-600 font-bold">07 // DASHBOARD PENGELOLA</span>
+                            <h2 class="font-serif font-black text-3xl sm:text-4xl mt-1">Panel Admin CulinaPath</h2>
+                            <span class="inline-block mt-2 px-2.5 py-0.5 border border-espresso-900 font-mono text-[10px] font-bold uppercase ${AdminManager.dataSource === 'sheet' ? 'bg-emerald-200' : 'bg-amber-200'}">
+                                SUMBER: ${AdminManager.dataSource === 'sheet' ? 'GOOGLE SHEET (LIVE)' : 'PENYIMPANAN LOKAL (FALLBACK)'}
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="AdminManager.loadData()" class="btn-tactile bg-beige-50 px-3 py-2 font-mono text-[11px] font-bold uppercase">
+                                <i class="fa-solid fa-rotate ${AdminManager.isLoading ? 'fa-spin' : ''} mr-1"></i> Refresh
+                            </button>
+                            <button onclick="AdminManager.openAddModal()" class="btn-tactile bg-beige-100 px-3 py-2 font-mono text-[11px] font-bold uppercase">
+                                <i class="fa-solid fa-plus mr-1"></i> Tambah
+                            </button>
+                            <button onclick="AdminManager.exportToXLSX()" class="btn-tactile bg-emerald-600 text-white px-3 py-2 font-mono text-[11px] font-bold uppercase">
+                                <i class="fa-solid fa-file-excel mr-1"></i> Export .XLSX
+                            </button>
+                            <button onclick="AdminManager.openPasswordModal()" class="btn-tactile bg-beige-50 px-3 py-2 font-mono text-[11px] font-bold uppercase">
+                                <i class="fa-solid fa-key mr-1"></i> Ganti Password
+                            </button>
+                            <button onclick="AdminManager.logout()" class="btn-tactile bg-espresso-900 text-white px-3 py-2 font-mono text-[11px] font-bold uppercase">
+                                <i class="fa-solid fa-right-from-bracket mr-1"></i> Keluar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="editorial-card p-4">
+                            <span class="font-mono text-[10px] uppercase text-espresso-800/70 block">TOTAL RESPONDEN</span>
+                            <span class="font-serif font-black text-3xl text-espresso-900">${total}</span>
+                        </div>
+                        <div class="editorial-card p-4">
+                            <span class="font-mono text-[10px] uppercase text-espresso-800/70 block">RATA-RATA SKOR</span>
+                            <span class="font-serif font-black text-3xl text-terracotta-600">${avgTotal}</span>
+                            <span class="font-mono text-xs text-espresso-800/60">/20</span>
+                        </div>
+                        <div class="editorial-card p-4">
+                            <span class="font-mono text-[10px] uppercase text-espresso-800/70 block">TAHAP DOMINAN</span>
+                            <span class="font-serif font-bold text-xl text-espresso-900 block mt-1 truncate">${topStage}</span>
+                        </div>
+                        <button onclick="AdminManager.toggleDuplicateFilter()" class="editorial-card text-left p-4 transition-colors ${AdminManager.onlyDuplicates ? 'bg-terracotta-500 text-white' : (dupCount > 0 ? 'bg-amber-100' : '')}">
+                            <span class="font-mono text-[10px] uppercase opacity-80 block">DATA DUPLIKAT</span>
+                            <div class="flex items-baseline justify-between">
+                                <span class="font-serif font-black text-3xl">${dupCount}</span>
+                                <span class="font-mono text-[10px] underline">${AdminManager.onlyDuplicates ? 'Tampilkan Semua' : 'Filter'}</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Visualisasi Data -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                        <!-- Distribusi Tahap -->
+                        <div class="editorial-card p-5 space-y-3">
+                            <h3 class="font-mono text-xs font-bold uppercase tracking-wider kitchen-divider pb-2">Sebaran Tahap Super</h3>
+                            <div class="space-y-3 text-xs font-mono">
+                                ${['Kristalisasi', 'Spesifikasi', 'Implementasi'].map(stage => {
+                                    const count = stageCounts[stage];
+                                    const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+                                    return `
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between"><span>${stage}</span><strong>${count} (${pct}%)</strong></div>
+                                        <div class="w-full h-3 bg-beige-200 border border-espresso-900">
+                                            <div class="h-full bg-terracotta-500 transition-all" style="width:${pct}%"></div>
+                                        </div>
+                                    </div>`;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Rata-rata Skor Dimensi -->
+                        <div class="editorial-card p-5 space-y-3">
+                            <h3 class="font-mono text-xs font-bold uppercase tracking-wider kitchen-divider pb-2">Rata-rata Skor Dimensi</h3>
+                            <div class="space-y-3 text-xs font-mono">
+                                ${[
+                                    { label: 'Kristalisasi (Max 8)', val: avgK, max: 8 },
+                                    { label: 'Spesifikasi (Max 8)', val: avgS, max: 8 },
+                                    { label: 'Implementasi (Max 4)', val: avgI, max: 4 }
+                                ].map(d => {
+                                    const pct = Math.min(100, Math.round((d.val / d.max) * 100));
+                                    return `
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between"><span>${d.label}</span><strong>${d.val.toFixed(1)}</strong></div>
+                                        <div class="w-full h-3 bg-beige-200 border border-espresso-900">
+                                            <div class="h-full bg-espresso-900 transition-all" style="width:${pct}%"></div>
+                                        </div>
+                                    </div>`;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Sebaran Rekomendasi Jalur -->
+                        <div class="editorial-card p-5 space-y-3">
+                            <h3 class="font-mono text-xs font-bold uppercase tracking-wider kitchen-divider pb-2">Rekomendasi Jalur Teratas</h3>
+                            <div class="space-y-2.5 text-xs font-mono">
+                                ${sortedTracks.length === 0 ? `<p class="text-espresso-800/60">Belum ada data.</p>` : sortedTracks.map(([track, count]) => {
+                                    const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+                                    return `
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between gap-2"><span class="truncate">${track}</span><strong class="shrink-0">${count}</strong></div>
+                                        <div class="w-full h-2.5 bg-beige-200 border border-espresso-900">
+                                            <div class="h-full bg-emerald-600 transition-all" style="width:${pct}%"></div>
+                                        </div>
+                                    </div>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filter & Search Bar -->
+                    <div class="editorial-card p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                        <input id="admin-search-input" type="text" value="${AdminManager.searchQuery}"
+                            oninput="AdminManager.setSearch(this.value)"
+                            placeholder="Cari ID tiket, nama siswa, kelas, atau asal SMK..."
+                            class="flex-1 px-3.5 py-2 bg-beige-50 border-2 border-espresso-900 text-xs font-mono focus:outline-none focus:bg-terracotta-50" />
+                        <div class="flex flex-wrap gap-2">
+                            <select onchange="AdminManager.setStageFilter(this.value)" class="px-3 py-2 bg-beige-50 border-2 border-espresso-900 text-xs font-mono">
+                                <option value="ALL" ${AdminManager.filterStage === 'ALL' ? 'selected' : ''}>Semua Tahap</option>
+                                <option value="Kristalisasi" ${AdminManager.filterStage === 'Kristalisasi' ? 'selected' : ''}>Kristalisasi</option>
+                                <option value="Spesifikasi" ${AdminManager.filterStage === 'Spesifikasi' ? 'selected' : ''}>Spesifikasi</option>
+                                <option value="Implementasi" ${AdminManager.filterStage === 'Implementasi' ? 'selected' : ''}>Implementasi</option>
+                            </select>
+                            <button onclick="AdminManager.toggleDuplicateFilter()" class="px-3 py-2 border-2 border-espresso-900 font-mono text-xs font-bold uppercase ${AdminManager.onlyDuplicates ? 'bg-terracotta-500 text-white' : 'bg-beige-100'}">
+                                ${AdminManager.onlyDuplicates ? '✓ Filter Duplikat' : 'Deteksi Duplikat'} (${dupCount})
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tabel CRUD -->
+                    <div class="editorial-card overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-espresso-900 text-beige-50 font-mono uppercase">
+                                        <th class="p-3">ID Tiket</th>
+                                        <th class="p-3">Siswa & Sekolah</th>
+                                        <th class="p-3 text-center">Skor (K/S/I)</th>
+                                        <th class="p-3 text-center">Total</th>
+                                        <th class="p-3">Tahap & Peran</th>
+                                        <th class="p-3">Status</th>
+                                        <th class="p-3 text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-beige-300">
+                                    ${filtered.length === 0 ? `
+                                        <tr><td colspan="7" class="p-6 text-center font-mono text-espresso-800/70">Tidak ada data yang cocok dengan filter saat ini.</td></tr>
+                                    ` : filtered.map(({ item, dupReasons }) => `
+                                        <tr class="${dupReasons.length > 0 ? 'bg-amber-50' : 'hover:bg-beige-100/70'}">
+                                            <td class="p-3 font-mono font-bold whitespace-nowrap">
+                                                ${item.ID_Tiket}
+                                                ${dupReasons.length > 0 ? `<span class="block mt-1 px-1.5 py-0.5 bg-amber-300 border border-espresso-900 text-[9px] w-fit">DUPLIKAT: ${dupReasons.join(', ')}</span>` : ''}
+                                            </td>
+                                            <td class="p-3">
+                                                <div class="font-bold text-espresso-900">${item.Nama_Lengkap || '-'}</div>
+                                                <div class="font-mono text-[10px] text-espresso-800/70">${item.Kelas || '-'} • ${item.Asal_SMK || '-'}</div>
+                                            </td>
+                                            <td class="p-3 text-center font-mono whitespace-nowrap">
+                                                ${item.Skor_Kristalisasi} / ${item.Skor_Spesifikasi} / ${item.Skor_Implementasi}
+                                            </td>
+                                            <td class="p-3 text-center font-mono font-bold text-sm text-terracotta-600">
+                                                ${item.Skor_Total}
+                                            </td>
+                                            <td class="p-3">
+                                                <span class="px-1.5 py-0.5 bg-beige-200 border border-espresso-900 font-mono text-[10px] font-bold">${item.Tahap_Dominan}</span>
+                                                <div class="text-[11px] mt-1">${item.Rekomendasi_Peran}</div>
+                                            </td>
+                                            <td class="p-3 font-mono text-[10px] whitespace-nowrap">${item.Status_Sinkronisasi}</td>
+                                            <td class="p-3 text-right whitespace-nowrap space-x-1">
+                                                <button onclick="AdminManager.openEditModal('${item.ID_Tiket.replace(/'/g, "\\'")}')" title="Edit" class="px-2 py-1 bg-beige-100 border border-espresso-900 hover:bg-terracotta-500 hover:text-white font-mono text-[10px] font-bold">
+                                                    <i class="fa-solid fa-pen"></i>
+                                                </button>
+                                                <button onclick="AdminManager.openDeleteModal('${item.ID_Tiket.replace(/'/g, "\\'")}')" title="Hapus" class="px-2 py-1 bg-beige-100 border border-espresso-900 hover:bg-espresso-900 hover:text-white font-mono text-[10px] font-bold">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+        };
+
+        window.onload = function () {
+            App.init();
+        };
+    </script>
+</body>
+</html>
