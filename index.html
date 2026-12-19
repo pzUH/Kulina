@@ -77,8 +77,12 @@
         .editorial-card {
             background: #FAF7F2;
             border: 1.5px solid #1D1511;
+            border-radius: 1rem;
             box-shadow: 5px 5px 0px #1D1511;
             transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+        }
+        .editorial-card-interactive {
+            border-radius: 0.875rem;
         }
 
         .editorial-card-interactive:hover {
@@ -96,8 +100,13 @@
         /* Tombol Tactile Neo-Editorial */
         .btn-tactile {
             border: 1.5px solid #1D1511;
+            border-radius: 0.75rem;
             box-shadow: 4px 4px 0px #1D1511;
             transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        input, select, textarea {
+            border-radius: 0.625rem;
         }
 
         .btn-tactile:hover {
@@ -171,7 +180,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <!-- Logo Brand dengan Nomor Edisi -->
             <div class="flex items-center gap-3 cursor-pointer group" onclick="App.navigate('beranda')">
-                <div class="w-9 h-9 bg-terracotta-500 border-2 border-espresso-900 flex items-center justify-center shadow-[2px_2px_0px_#1D1511] group-hover:rotate-6 transition-transform">
+                <div class="w-9 h-9 rounded-xl bg-terracotta-500 border-2 border-espresso-900 flex items-center justify-center shadow-[2px_2px_0px_#1D1511] group-hover:rotate-6 transition-transform">
                     <span class="font-serif font-black text-white text-lg leading-none">C</span>
                 </div>
                 <div>
@@ -194,10 +203,10 @@
             </nav>
 
             <!-- Indikator Status Hybrid bergaya Stamp/Tiket -->
-            <button onclick="SyncManager.triggerManualSync()" title="Status Koneksi & Sinkronisasi" id="sync-status-badge" class="px-3 py-1 border-2 border-espresso-900 font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shadow-[2px_2px_0px_#1D1511]">
+            <button onclick="SyncManager.triggerManualSync()" title="Status Koneksi & Sinkronisasi" id="sync-status-badge" class="px-3 py-1 rounded-full border-2 border-espresso-900 font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shadow-[2px_2px_0px_#1D1511]">
                 <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
                 <span id="status-text">ONLINE</span>
-                <span id="pending-badge" class="hidden bg-terracotta-500 text-white text-[10px] px-1.5 font-mono">0</span>
+                <span id="pending-badge" class="hidden rounded-full bg-terracotta-500 text-white text-[10px] px-1.5 font-mono">0</span>
             </button>
         </div>
     </header>
@@ -289,11 +298,11 @@
                 const queue = this.getQueue();
 
                 if (isOnline) {
-                    badge.className = 'px-3 py-1 border-2 border-espresso-900 bg-beige-100 text-espresso-900 font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shadow-[2px_2px_0px_#1D1511]';
+                    badge.className = 'px-3 py-1 rounded-full border-2 border-espresso-900 bg-beige-100 text-espresso-900 font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shadow-[2px_2px_0px_#1D1511]';
                     dot.className = 'w-2 h-2 rounded-full bg-emerald-600';
                     text.textContent = 'ONLINE';
                 } else {
-                    badge.className = 'px-3 py-1 border-2 border-espresso-900 bg-terracotta-500 text-white font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shadow-[2px_2px_0px_#1D1511]';
+                    badge.className = 'px-3 py-1 rounded-full border-2 border-espresso-900 bg-terracotta-500 text-white font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shadow-[2px_2px_0px_#1D1511]';
                     dot.className = 'w-2 h-2 rounded-full bg-beige-50 animate-pulse';
                     text.textContent = 'OFFLINE';
                 }
@@ -588,7 +597,7 @@
                     error: 'bg-espresso-900 border-terracotta-500 text-white'
                 };
 
-                toast.className = `pointer-events-auto p-3.5 border-2 shadow-[4px_4px_0px_#1D1511] flex items-center gap-3 text-xs font-mono transition-all duration-300 transform translate-x-0 ${typeStyles[type] || typeStyles.info}`;
+                toast.className = `pointer-events-auto p-3.5 rounded-xl border-2 shadow-[4px_4px_0px_#1D1511] flex items-center gap-3 text-xs font-mono transition-all duration-300 transform translate-x-0 ${typeStyles[type] || typeStyles.info}`;
                 toast.innerHTML = `<span class="font-bold">[!]</span><span class="font-medium leading-snug">${message}</span>`;
 
                 container.appendChild(toast);
@@ -627,17 +636,17 @@
             updateActiveNav(viewName) {
                 document.querySelectorAll('.nav-btn').forEach(btn => {
                     if (btn.dataset.target === viewName) {
-                        btn.className = 'nav-btn px-3 py-1.5 text-xs font-mono font-bold bg-terracotta-500 text-white border-2 border-espresso-900 shadow-[2px_2px_0px_#1D1511] transition-all';
+                        btn.className = 'nav-btn rounded-lg px-3 py-1.5 text-xs font-mono font-bold bg-terracotta-500 text-white border-2 border-espresso-900 shadow-[2px_2px_0px_#1D1511] transition-all';
                     } else {
-                        btn.className = 'nav-btn px-3 py-1.5 text-xs font-mono text-espresso-800 hover:bg-beige-100 border-2 border-transparent transition-all';
+                        btn.className = 'nav-btn rounded-lg px-3 py-1.5 text-xs font-mono text-espresso-800 hover:bg-beige-100 border-2 border-transparent transition-all';
                     }
                 });
 
                 document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
                     if (btn.dataset.target === viewName) {
-                        btn.className = 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 text-[10px] font-mono bg-terracotta-500 text-white border border-espresso-900 transition-all';
+                        btn.className = 'nav-btn-mobile rounded-lg flex flex-col items-center justify-center py-1.5 text-[10px] font-mono bg-terracotta-500 text-white border border-espresso-900 transition-all';
                     } else {
-                        btn.className = 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 text-[10px] font-mono text-espresso-800 transition-all';
+                        btn.className = 'nav-btn-mobile rounded-lg flex flex-col items-center justify-center py-1.5 text-[10px] font-mono text-espresso-800 transition-all';
                     }
                 });
             },
